@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Novo site ATM Brasil | Briefing de UX e UI</title>
+  <meta name="description" content="Briefing para o alinhamento com Vinícius Costa sobre o catálogo do novo site da ATM Brasil.">
+  <style>
+    :root {
+      --night: #080d13;
+      --panel: #15212a;
+      --paper: #f3f7f4;
+      --gold: #f6ba2b;
+      --green: #08734d;
+      --ink: #10221f;
+      --edge: clamp(20px, 4vw, 72px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; background: var(--night); }
+    body { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .deck { min-height: 100dvh; }
+    .slide {
+      display: grid;
+      align-items: center;
+      min-height: 100dvh;
+      color: #f8faf9;
+      background: radial-gradient(circle at 94% 0%, #0a75a026, transparent 35%), linear-gradient(140deg, #0d1721, var(--night) 64%);
+    }
+    .slide[hidden] { display: none; }
+    .slide.light { color: var(--ink); background: linear-gradient(135deg, #fff, #eef5ef); }
+    .sheet { width: 100%; max-width: 1440px; margin: auto; padding: 98px var(--edge) 86px; }
+    h1, h2, h3, p, figure, dl, dd { margin: 0; }
+    h1, h2, h3 { text-wrap: balance; }
+    h2 { max-width: 1080px; font-size: clamp(35px, 4.4vw, 68px); line-height: 1.02; letter-spacing: -.06em; }
+    h3 { font-size: clamp(21px, 2vw, 29px); line-height: 1.12; letter-spacing: -.032em; }
+    p, li, dd { line-height: 1.45; }
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 17px;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .section-label::before { content: ""; width: 26px; height: 3px; flex: none; background: currentColor; }
+    .light .section-label { color: var(--green); }
+    .intro { margin-top: 14px; max-width: 790px; color: #b7c7c9; font-size: clamp(17px, 1.65vw, 23px); }
+    .light .intro { color: #426057; }
+    .muted { color: #b7c7c9; }
+    .light .muted { color: #425c54; }
+    .accent { color: var(--gold); }
+    .light .accent { color: var(--green); }
+    a { color: inherit; text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid #bd8000; outline-offset: 4px; }
+    .split, .pair, .trio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 34px); }
+    .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .stack { margin-top: clamp(23px, 3vw, 38px); }
+    .panel { min-width: 0; padding: clamp(17px, 2.1vw, 29px); border: 1px solid #405458; border-radius: 18px; background: var(--panel); }
+    .light .panel { border-color: #bfd6c7; background: #fff; }
+    .panel h3 + p, .panel p + p { margin-top: 10px; }
+    .panel p, .panel li { font-size: clamp(15px, 1.32vw, 19px); }
+    .panel .label { color: var(--gold); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; }
+    .light .panel .label { color: var(--green); }
+    .panel .label + h3 { margin-top: 9px; }
+    .note {
+      margin-top: clamp(16px, 2vw, 24px);
+      padding: 12px 16px;
+      border-left: 4px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      background: #f6ba2b13;
+      font-size: clamp(15px, 1.2vw, 17px);
+    }
+    .light .note { border-color: var(--green); background: #e7f2e9; }
+    .inline-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 17px; font-size: 14px; font-weight: 720; }
+    .light .inline-links { color: var(--green); }
+    #capa { background: radial-gradient(ellipse at 77% 48%, #ffb11628, transparent 37%), linear-gradient(105deg, #08131b 0%, #08131b 50%, #172119 100%); }
+    .cover { align-items: center; gap: clamp(22px, 5vw, 80px); }
+    .cover h1 { font-size: clamp(54px, 7.6vw, 112px); line-height: .94; letter-spacing: -.075em; }
+    .cover h1 span { display: block; }
+    .cover .intro { margin-top: 22px; }
+    .cover-visual {
+      position: relative;
+      display: grid;
+      align-content: center;
+      min-height: 290px;
+      gap: 17px;
+      padding: clamp(24px, 4.3vw, 57px);
+      border: 1px solid #f6ba2b55;
+      border-radius: 20px;
+      background: radial-gradient(ellipse at 80% 60%, #6b5a2b79, transparent 65%), linear-gradient(144deg, #1a292e, #0a1015);
+      isolation: isolate;
+    }
+    .cover-visual::before { content: ""; position: absolute; z-index: -1; inset: 5px -6px; border: 1px solid #f6ba2b45; border-radius: 22px; transform: rotate(3deg); }
+    .range { font-size: clamp(38px, 5.05vw, 75px); font-weight: 800; letter-spacing: -.067em; line-height: 1; }
+    .range span { display: block; }
+    .range .range-to { margin: 12px 0 8px; color: #d6d3bc; font-size: .36em; letter-spacing: 0; }
+    .range-caption { padding-top: 13px; border-top: 1px solid #f6ba2b66; color: #d3dddb; font-size: 16px; }
+    .flow { margin: 17px 0 0; padding-left: 24px; }
+    .flow li { padding: 5px 0; }
+    .flow li::marker { color: var(--gold); font-weight: 800; }
+    .light .flow li::marker { color: var(--green); }
+    .card-spec { display: flex; flex-direction: column; gap: 14px; }
+    .card-spec dl { display: grid; gap: 13px; }
+    .card-spec dt { margin-bottom: 4px; color: #214e3b; font-weight: 800; font-size: 15px; }
+    .card-spec dd { color: #365248; font-size: clamp(15px, 1.2vw, 17px); }
+    .action {
+      display: inline-block;
+      align-self: start;
+      width: fit-content;
+      max-width: 100%;
+      margin-top: auto;
+      padding: 9px 12px;
+      border-radius: 7px;
+      background: var(--green);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .sample { border: 1px solid #536b64; background: #eef5ef; color: var(--ink); }
+    .sample .label { color: var(--green); }
+    .sample-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 15px; margin: 12px 0 15px; }
+    .sample-price { margin-left: auto; color: var(--green); font-size: clamp(20px, 2.2vw, 29px); font-weight: 800; letter-spacing: -.04em; }
+    .sample-meta { padding: 11px 0; border-top: 1px solid #bacfc3; color: #365248; font-size: 15px; }
+    .sample .action { margin-top: 8px; }
+    .example {
+      margin-top: 16px;
+      padding: 0 14px;
+      border: 1px solid #bdd3c5;
+      border-radius: 9px;
+      background: #e7f2e9;
+      font-size: 15px;
+    }
+    .example summary { padding: 11px 0; color: #075539; cursor: pointer; font-weight: 800; }
+    .example p { padding: 0 0 13px; }
+    .check-list { margin: 14px 0 0; padding-left: 19px; }
+    .check-list li { margin-bottom: 8px; }
+    .check-list li::marker { color: var(--gold); }
+    .light .check-list li::marker { color: var(--green); }
+    #decisoes { background: radial-gradient(circle at 80% 25%, #ffc62729, transparent 34%), linear-gradient(125deg, #081512, #082923); }
+    #decisoes .panel { background-color: #102821; border-color: #4a6856; }
+    .deck-brand, .deck-controls {
+      position: fixed;
+      z-index: 10;
+      inset-inline: 0;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding-inline: var(--edge);
+    }
+    .deck-brand { top: 0; justify-content: space-between; padding-block: 17px 12px; background: linear-gradient(#080d13 60%, transparent); pointer-events: none; }
+    .deck-brand img { display: block; width: 112px; height: 45px; object-fit: contain; padding: 7px 18px; background: #fff; border-radius: 9px; }
+    .deck-brand span { color: var(--gold); font-size: 12px; font-weight: 850; text-align: right; text-transform: uppercase; letter-spacing: .13em; }
+    .deck-controls { bottom: 0; padding-block: 11px 13px; color: #edf7f4; background: linear-gradient(transparent, var(--night) 35%); font-size: 14px; font-weight: 750; }
+    .deck-controls output { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .deck-controls progress { flex: 1; min-width: 20px; width: 0; height: 6px; accent-color: var(--gold); }
+    .deck-controls button, .speaker-close { min-width: 44px; min-height: 44px; padding: 5px 10px; border: 1px solid #647d82; border-radius: 8px; background: #14252c; color: inherit; font: inherit; cursor: pointer; }
+    .deck-controls .arrow, #fullscreen { font-size: 23px; line-height: 1; }
+    .deck-controls button:disabled { opacity: .45; cursor: default; }
+    .fullscreen-status { position: fixed; z-index: 11; right: var(--edge); bottom: 74px; max-width: min(360px, calc(100% - 2 * var(--edge))); padding: 10px 14px; border: 1px solid #60787c; border-radius: 8px; background: #14252c; color: #fff; font-size: 14px; }
+    body.light-slide .deck-brand { background: linear-gradient(#eff6f0 62%, transparent); }
+    body.light-slide .deck-brand span { color: var(--green); }
+    body.light-slide .deck-controls { color: #173f2e; background: linear-gradient(transparent, #eef5ef 35%); }
+    body.light-slide .deck-controls button { background: #fff; border-color: #abc7b8; }
+    .speaker-notes { max-width: min(660px, calc(100vw - 38px)); padding: 26px; color: var(--ink); background: var(--paper); border: 0; border-radius: 13px; box-shadow: 0 12px 50px #0006; }
+    .speaker-notes::backdrop { background: #0009; }
+    .speaker-notes h2 { font-size: 29px; letter-spacing: -.04em; }
+    .speaker-notes p { margin: 13px 0 18px; }
+    .speaker-close { color: #fff; font-weight: 750; }
+    @media (max-width: 780px) {
+      .slide { align-items: start; }
+      .sheet { padding-top: 94px; padding-bottom: 88px; }
+      .split, .pair, .trio { grid-template-columns: 1fr; }
+      .cover h1 { font-size: clamp(50px, 11vw, 80px); }
+      .cover-visual { min-height: 0; padding: 23px; gap: 11px; }
+      .range { font-size: clamp(37px, 9vw, 63px); }
+      .range span { display: inline; }
+      .range .range-to { margin-inline: .2em; }
+      .range-caption { font-size: 14px; }
+      .deck-controls { gap: 7px; font-size: 13px; }
+    }
+    @media print {
+      .deck-brand, .deck-controls, .speaker-notes, .fullscreen-status { display: none; }
+      .slide, .slide[hidden] { display: block; min-height: 0; break-after: page; print-color-adjust: exact; }
+      .sheet { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="deck-brand">
+    <img src="data:image/webp;base64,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" alt="ATM Brasil" width="112" height="45">
+    <span>Briefing de UX e UI</span>
+  </header>
+
+  <main class="deck" aria-label="Apresentação do novo site da ATM Brasil">
+    <section id="capa" class="slide" aria-labelledby="titulo-capa"
+      data-note="Abra com o desafio da ATM. O mesmo catálogo tem itens de R$ 20 e equipamentos de R$ 80 mil. Queremos que cada visitante encontre o produto e saiba como avançar. Esta conversa define a experiência e os primeiros protótipos com o Vinícius.">
+      <div class="sheet split cover">
+        <div>
+          <p class="section-label">Alinhamento com Vinícius Costa</p>
+          <h1 id="titulo-capa">Novo site <span class="accent">ATM Brasil</span></h1>
+          <p class="intro">Como encontrar, entender e solicitar o produto certo.</p>
+        </div>
+        <figure class="cover-visual">
+          <p class="range"><span>R$ 20</span> <span class="range-to">a</span> <span class="accent">R$ 80 mil</span></p>
+          <figcaption class="range-caption">Um catálogo para compras simples e avaliações técnicas.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="site-atual" class="slide light" aria-labelledby="titulo-atual" hidden
+      data-note="Mostre o que vale aproveitar do site atual. A home já oferece busca e caminhos por segmento. Na listagem observada, categorias aparecem depois da grade, e CX5, DM66 e E5 Pro têm a mesma chamada de WhatsApp. Ao clicar em Fazer orçamento na CX5, o formulário abriu com o título Compre via WhatsApp e o campo de produto vazio.">
+      <div class="sheet">
+        <p class="section-label">Diagnóstico do site atual</p>
+        <h2 id="titulo-atual">A busca já existe. A próxima ação precisa ficar mais clara.</h2>
+        <div class="trio stack">
+          <article class="panel">
+            <p class="label">Home</p>
+            <h3>Busca e segmentos</h3>
+            <p>Dar destaque à busca por produto e tornar visível a entrada por aplicação.</p>
+          </article>
+          <article class="panel">
+            <p class="label">Catálogo</p>
+            <h3>O mesmo botão em cards distintos</h3>
+            <p>Trazer categorias e filtros para perto da listagem. Adaptar a chamada conforme o item.</p>
+          </article>
+          <article class="panel">
+            <p class="label">Ficha da CX5</p>
+            <h3>O produto abre em branco no formulário</h3>
+            <p>Levar o modelo da ficha para o orçamento e manter a ação com o mesmo nome.</p>
+          </article>
+        </div>
+        <div class="inline-links">
+          <a href="https://atmbrasil.com.br/" target="_blank" rel="noopener">Home atual</a>
+          <a href="https://atmbrasil.com.br/produtos/" target="_blank" rel="noopener">Catálogo atual</a>
+          <a href="https://atmbrasil.com.br/produto/flir-cx5/" target="_blank" rel="noopener">Ficha atual da CX5</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="jornadas" class="slide" aria-labelledby="titulo-jornadas" hidden
+      data-note="As duas jornadas podem levar à mesma ficha. Quem já conhece o SKU quer encontrar o item e agir. Quem chega com uma necessidade quer entender o que comparar. Na busca sem resultados, preservar o termo digitado e oferecer categorias ou atendimento. No celular, testar a posição dos filtros e o acesso à busca.">
+      <div class="sheet">
+        <p class="section-label">Navegação</p>
+        <h2 id="titulo-jornadas">Duas entradas para o mesmo catálogo</h2>
+        <div class="pair stack">
+          <article class="panel">
+            <h3>Já sei o que procuro</h3>
+            <ol class="flow">
+              <li>Buscar por nome, marca, modelo ou código.</li>
+              <li>Conferir o resultado e abrir a ficha.</li>
+              <li>Ver as condições e avançar para o contato.</li>
+            </ol>
+          </article>
+          <article class="panel">
+            <h3>Preciso escolher pela aplicação</h3>
+            <ol class="flow">
+              <li>Entrar por uma aplicação, como inspeção elétrica.</li>
+              <li>Entender os critérios e ver modelos relacionados.</li>
+              <li>Abrir uma ficha ou pedir orientação técnica.</li>
+            </ol>
+          </article>
+        </div>
+        <p class="note"><strong>Menu de partida.</strong> Produtos · Aplicações e segmentos · Treinamentos · Blog técnico · Sobre · Contato. Busca no cabeçalho e WhatsApp fixo.</p>
+      </div>
+    </section>
+
+    <section id="produtos" class="slide light" aria-labelledby="titulo-produtos" hidden
+      data-note="A faixa de preços mostra a variedade do catálogo. Definam a experiência pelo esforço necessário para escolher e pelas condições comerciais. Um item barato pode exigir compatibilidade e um equipamento caro pode ter preço público. As três situações são variações de uma mesma estrutura de card e ficha.">
+      <div class="sheet">
+        <p class="section-label">Apresentação dos produtos</p>
+        <h2 id="titulo-produtos">O que cada cliente precisa para decidir</h2>
+        <div class="trio stack">
+          <article class="panel card-spec">
+            <h3>Item conhecido</h3>
+            <dl>
+              <div><dt>No card</dt><dd>Foto, nome, código ou medida e preço público aprovado.</dd></div>
+              <div><dt>Na ficha</dt><dd>Unidade de venda, variação, compatibilidade e disponibilidade confirmada.</dd></div>
+            </dl>
+            <span class="action">Pedir pelo WhatsApp</span>
+          </article>
+          <article class="panel card-spec">
+            <h3>Produto para comparar</h3>
+            <dl>
+              <div><dt>No card</dt><dd>Marca, modelo e o atributo que diferencia a opção.</dd></div>
+              <div><dt>Na ficha</dt><dd>Uso indicado, diferenças entre modelos e documentação técnica.</dd></div>
+            </dl>
+            <span class="action">Consultar condições</span>
+          </article>
+          <article class="panel card-spec">
+            <h3>Equipamento consultivo</h3>
+            <dl>
+              <div><dt>No card</dt><dd>Modelo, aplicação principal e diferencial técnico validado.</dd></div>
+              <div><dt>Na ficha</dt><dd>Critérios de escolha, especificações, limitações e suporte.</dd></div>
+            </dl>
+            <span class="action">Solicitar orçamento</span>
+          </article>
+        </div>
+        <p class="note"><strong>Regra de preço.</strong> A ATM define por produto ou família o que pode ter preço público e o que fica sob consulta.</p>
+      </div>
+    </section>
+
+    <section id="fichas" class="slide" aria-labelledby="titulo-fichas" hidden
+      data-note="Compare estas duas fichas ilustrativas. Na de R$ 20, a decisão pode depender de uma medida ou compatibilidade. Na faixa de R$ 80 mil, a ficha dá espaço aos critérios técnicos e prepara a cotação. Os dois exemplos reais e seus valores precisam ser selecionados com a ATM. A CX5 serve como referência de ficha consultiva. O DM66 pode ajudar a testar o card intermediário.">
+      <div class="sheet">
+        <p class="section-label">Exemplos de ficha</p>
+        <h2 id="titulo-fichas">A mesma estrutura com prioridades diferentes</h2>
+        <div class="pair stack">
+          <article class="panel sample">
+            <p class="label">Exemplo de compra simples</p>
+            <div class="sample-header"><h3>Item de reposição</h3><span class="sample-price">R$ 20</span></div>
+            <div class="sample-meta"><strong>Identificação</strong> · código, medida e unidade de venda</div>
+            <div class="sample-meta"><strong>Compatibilidade</strong> · modelos atendidos e variações</div>
+            <span class="action">Pedir pelo WhatsApp</span>
+          </article>
+          <article class="panel sample">
+            <p class="label">Exemplo na faixa de R$ 80 mil</p>
+            <div class="sample-header"><h3>Equipamento industrial</h3><span class="sample-price">Sob consulta</span></div>
+            <div class="sample-meta"><strong>Aplicação</strong> · onde usar e quais limites considerar</div>
+            <div class="sample-meta"><strong>Escolha técnica</strong> · especificações, ficha e suporte</div>
+            <span class="action">Solicitar orçamento</span>
+          </article>
+        </div>
+        <p class="note"><strong>No celular.</strong> Mostrar o nome, a informação decisiva e a ação principal antes da descrição detalhada. Os exemplos são ilustrativos. Os SKUs e as regras serão validados com a ATM.</p>
+      </div>
+    </section>
+
+    <section id="contato" class="slide light" aria-labelledby="titulo-contato" hidden
+      data-note="O comercial precisa saber de qual página e produto veio o pedido. Para formulários, começar com nome e um canal de retorno. Empresa, UF, quantidade e aplicação só entram quando úteis para a triagem. Na auditoria de novembro, 22 contatos citaram a Black Friday na primeira mensagem sem identificar o canal. Por isso vale distinguir clique no WhatsApp de conversa efetivamente recebida, orçamento enviado e avanço para proposta.">
+      <div class="sheet">
+        <p class="section-label">Contato comercial</p>
+        <h2 id="titulo-contato">O pedido já chega com contexto</h2>
+        <div class="pair stack">
+          <article class="panel">
+            <h3>Quando vem de uma ficha</h3>
+            <p>Levar modelo ou código e página de origem. Manter o item visível no formulário ou na mensagem inicial do WhatsApp.</p>
+            <details class="example">
+              <summary>Ver exemplo de mensagem</summary>
+              <p>Olá! Gostaria de solicitar um orçamento para a FLIR CX5. Cheguei pela ficha do produto no site da ATM Brasil.</p>
+            </details>
+          </article>
+          <article class="panel">
+            <h3>Quando vem de uma aplicação</h3>
+            <p>Levar o assunto da página e permitir o pedido de orientação mesmo antes de escolher o equipamento.</p>
+            <details class="example">
+              <summary>Ver exemplo de mensagem</summary>
+              <p>Olá! Preciso de orientação para escolher um equipamento para inspeção elétrica.</p>
+            </details>
+          </article>
+        </div>
+        <p class="note"><strong>O que medir.</strong> Cliques no WhatsApp, formulários enviados e oportunidades recebidas. Validar com o comercial como acompanhar o avanço até a proposta.</p>
+      </div>
+    </section>
+
+    <section id="prototipo" class="slide light" aria-labelledby="titulo-prototipo" hidden
+      data-note="Peça ao Vinícius para começar pelos caminhos principais e pelo mobile. Simulem alguém buscando um código específico e outra pessoa entrando pela aplicação. Em seguida, observem se as pessoas entendem qual ação executar e se o contato chega com o contexto. Inventariar as URLs atuais antes de decidir o que preservar ou redirecionar.">
+      <div class="sheet">
+        <p class="section-label">Primeira rodada de design</p>
+        <h2 id="titulo-prototipo">O que vamos prototipar e testar</h2>
+        <div class="pair stack">
+          <article class="panel">
+            <h3>O que desenhar</h3>
+            <ul class="check-list">
+              <li>Home e catálogo em desktop e celular.</li>
+              <li>Uma página por aplicação.</li>
+              <li>Duas fichas com produtos reais dos extremos do portfólio.</li>
+              <li>As saídas para WhatsApp e formulário.</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3>O que validar</h3>
+            <ul class="check-list">
+              <li>A busca encontra um produto conhecido.</li>
+              <li>A aplicação ajuda a chegar a modelos relevantes.</li>
+              <li>A ficha deixa claro qual é o próximo passo.</li>
+              <li>O atendimento recebe o produto ou a aplicação de origem.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="decisoes" class="slide" aria-labelledby="titulo-decisoes" hidden
+      data-note="Feche a conversa confirmando os responsáveis pelos dados do portfólio, pela validação técnica e pela aprovação comercial. A proposta cobre arquitetura, conteúdo, layout responsivo, SEO, formulário de orçamento e WhatsApp. O prazo de 30 a 45 dias corridos é estimado a partir da aprovação e do envio dos materiais. Checkout, pagamento, estoque integrado e frete precisam de alinhamento de escopo.">
+      <div class="sheet">
+        <p class="section-label">Fechamento com Vinícius</p>
+        <h2 id="titulo-decisoes">Decisões para fechar antes do layout</h2>
+        <div class="pair stack">
+          <article class="panel">
+            <h3>Na reunião</h3>
+            <ul class="check-list">
+              <li>Validar o menu e as duas entradas do catálogo.</li>
+              <li>Escolher a aplicação e os produtos do protótipo.</li>
+              <li>Definir quem valida conteúdo e especificações.</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3>Com o comercial da ATM</h3>
+            <ul class="check-list">
+              <li>Definir preço público ou sob consulta por produto.</li>
+              <li>Validar a ação principal e o destino dos pedidos.</li>
+              <li>Confirmar o escopo de carrinho, pagamento, estoque e frete.</li>
+            </ul>
+          </article>
+        </div>
+        <p class="note"><strong>Base para o protótipo.</strong> Catálogo, páginas por aplicação, WhatsApp e orçamento, conforme a proposta comercial.</p>
+        <div class="inline-links"><a href="https://cortex.soub.digital/boards/geral-producao-21?task=20721" target="_blank" rel="noopener">Planejamento no Cortex</a></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="deck-controls" aria-label="Navegação da apresentação">
+    <output id="counter" aria-live="polite">1 / 8</output>
+    <progress id="progress" max="8" value="1" aria-label="Progresso da apresentação"></progress>
+    <button type="button" id="notes" aria-haspopup="dialog">Notas</button>
+    <button type="button" id="prev" class="arrow" aria-label="Slide anterior" title="Anterior · ←" disabled>‹</button>
+    <button type="button" id="next" class="arrow" aria-label="Próximo slide" title="Próximo · →">›</button>
+    <button type="button" id="fullscreen" aria-label="Tela cheia" aria-pressed="false" title="Tela cheia">⛶</button>
+  </nav>
+  <p id="fullscreen-status" class="fullscreen-status" role="status" hidden></p>
+  <dialog class="speaker-notes" id="speaker" aria-labelledby="speaker-heading">
+    <h2 id="speaker-heading">Notas do apresentador</h2>
+    <p id="speaker-text"></p>
+    <form method="dialog"><button class="speaker-close">Fechar</button></form>
+  </dialog>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.deck > .slide'));
+    const counter = document.querySelector('#counter');
+    const progress = document.querySelector('#progress');
+    const previous = document.querySelector('#prev');
+    const next = document.querySelector('#next');
+    const speaker = document.querySelector('#speaker');
+    const speakerText = document.querySelector('#speaker-text');
+    const fullscreen = document.querySelector('#fullscreen');
+    const fullscreenStatus = document.querySelector('#fullscreen-status');
+    let current = -1;
+
+    function showSlide(index, updateAddress = true) {
+      const clamped = Math.max(0, Math.min(slides.length - 1, index));
+      if (current === clamped) return;
+
+      current = clamped;
+      const active = slides[current];
+      for (const slide of slides) slide.hidden = slide !== active;
+      document.body.classList.toggle('light-slide', active.classList.contains('light'));
+      counter.value = `${current + 1} / ${slides.length}`;
+      progress.max = slides.length;
+      progress.value = current + 1;
+      previous.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+      fullscreenStatus.hidden = true;
+      speakerText.textContent = active.dataset.note;
+      if (updateAddress) history.replaceState(null, '', '#' + active.id);
+      window.scrollTo(0, 0);
+    }
+
+    function openAddressSlide() {
+      const index = slides.findIndex(slide => '#' + slide.id === location.hash);
+      showSlide(Math.max(0, index), false);
+    }
+
+    previous.addEventListener('click', () => showSlide(current - 1));
+    next.addEventListener('click', () => showSlide(current + 1));
+    document.querySelector('#notes').addEventListener('click', () => speaker.showModal());
+    fullscreen.hidden = !document.fullscreenEnabled;
+    fullscreen.addEventListener('click', () => {
+      fullscreenStatus.hidden = true;
+      const action = document.fullscreenElement
+        ? document.exitFullscreen()
+        : document.documentElement.requestFullscreen();
+      action.catch(() => {
+        fullscreenStatus.textContent = 'Esta janela bloqueou o controle. Use o modo de tela cheia do Chrome.';
+        fullscreenStatus.hidden = false;
+      });
+    });
+    document.addEventListener('fullscreenchange', () => {
+      const active = Boolean(document.fullscreenElement);
+      fullscreen.setAttribute('aria-pressed', active);
+      fullscreen.setAttribute('aria-label', active ? 'Sair da tela cheia' : 'Tela cheia');
+    });
+    window.addEventListener('hashchange', openAddressSlide);
+    document.addEventListener('keydown', event => {
+      if (speaker.open || event.altKey || event.ctrlKey || event.metaKey) return;
+      const directions = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 };
+      if (event.key in directions) {
+        event.preventDefault();
+        showSlide(current + directions[event.key]);
+      } else if (event.key === 'Home' || event.key === 'End') {
+        event.preventDefault();
+        showSlide(event.key === 'Home' ? 0 : slides.length - 1);
+      }
+    });
+    openAddressSlide();
+  </script>
+</body>
+</html>
